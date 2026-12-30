@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--
+    Strict CSP for the Sorta Tauri webview: no remote content, no inline
+    script or style, only files bundled in ui/. The only connection allowed
+    beyond the bundled files is Tauri's local IPC channel on Windows
+    (`ipc:` / `http://ipc.localhost`), which carries our own commands to the
+    Rust layer in src/ui/. `tauri.conf.json` sets the same policy as a header.
+  -->
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self' ipc: http://ipc.localhost; base-uri 'none'; form-action 'none'">
+  <meta name="color-scheme" content="dark">
+  <title>Sorta</title>
+  <link rel="icon" href="logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="icons.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <!-- Real UI: renders only data received from the agent over IPC (src/ui/). -->
+  <div id="app" class="app"></div>
+  <div id="toast-region" class="toast-region" role="status" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>

@@ -1,0 +1,129 @@
+SORTA - TERMS OF USE AND SAFETY NOTICE
+Version 2.0
+
+Sorta is a free, open-source folder organizer for Windows 10 and 11, developed
+by h4mza (https://github.com/h4mzaaa/sorta). This file is the same notice you
+accept on Sorta's welcome screen (terms version 2.0). It is written in plain
+language on purpose: it explains what Sorta does with your files, what it does
+not do, and what you can expect from it.
+
+-------------------------------------------------------------------------------
+1. HELLO, AND THANK YOU FOR TRYING SORTA
+-------------------------------------------------------------------------------
+Sorta is free, open-source software under the GNU General Public License,
+version 3 or later (GPL-3.0-or-later). These notes are a plain-language safety
+notice and your permission for Sorta to work with files; they do not take away
+any rights the GPL gives you.
+
+-------------------------------------------------------------------------------
+2. YOUR PERMISSION TO ORGANIZE FILES
+-------------------------------------------------------------------------------
+By continuing, you give Sorta explicit permission to read, move, rename, and
+recycle files only inside the folders you choose. Sorta never permanently
+deletes your files.
+
+Sorta only acts inside folders you add to it, never overwrites an existing
+file, skips protected system locations, and sends items it removes to the
+Windows Recycle Bin so you can get them back. You choose the rules, the
+folders and the weekly cleanup settings, and you can pause Sorta or turn any
+rule off at any time.
+
+-------------------------------------------------------------------------------
+3. SORTA IS PROVIDED "AS IS"
+-------------------------------------------------------------------------------
+Sorta is provided "as is", without warranties of any kind. You are responsible
+for the rules you create and for the file operations they perform. New rules
+start turned off and need a dry-run preview before you enable them.
+
+Preview shows you exactly which files a rule would move or rename before
+anything happens. Please use it, keep backups of anything irreplaceable, and
+review a rule again after you edit it.
+
+-------------------------------------------------------------------------------
+4. LIMITATION OF LIABILITY
+-------------------------------------------------------------------------------
+To the maximum extent permitted by applicable law, the developer is not liable
+for any loss or damage arising from your use of Sorta. Nothing in these terms
+excludes liability that cannot legally be excluded (such as gross negligence
+or wilful misconduct) or removes your mandatory consumer rights.
+
+-------------------------------------------------------------------------------
+5. PRIVACY IN PLAIN WORDS
+-------------------------------------------------------------------------------
+Sorta has no telemetry, analytics, or file uploads; your files stay on your PC.
+Activity logs are stored locally, limited in size, and can be cleared. The only
+network use is the optional update check, which shares your IP address and app
+version with GitHub.
+
+The update check is off by default (opt-in). When you turn it on, Sorta asks
+the GitHub Releases API for the latest version number and shows you a link if a
+newer release exists; it never downloads or installs anything by itself. No
+account is needed to use Sorta. The full privacy notice is in PRIVACY.md.
+
+-------------------------------------------------------------------------------
+6. YOUR LOCAL PROFILE
+-------------------------------------------------------------------------------
+Your name and optional profile picture are kept only on this PC: no account,
+password, server, or upload. Sorta copies, checks, and resizes the picture you
+pick into its app data folder. Factory reset deletes your local profile.
+
+Adding a name and photo is optional; Sorta works without them. You can change
+or remove them from the profile button at the bottom of the sidebar, and
+Factory reset returns them, your settings and your rules to their defaults
+without touching your files.
+
+-------------------------------------------------------------------------------
+7. THIRD-PARTY SOFTWARE
+-------------------------------------------------------------------------------
+Sorta is built with open-source Rust crates and bundles Lucide icons (ISC
+License) and the Cairo font (SIL Open Font License 1.1). Every third-party
+component and license text is listed in THIRD_PARTY_NOTICES.txt, which is also
+readable in Sorta's About screen together with the Cairo font license.
+
+-------------------------------------------------------------------------------
+8. SUPPORTERS, DONATIONS AND NO PAID TIER
+-------------------------------------------------------------------------------
+Sorta has no paid tier: every feature and both themes (Amber and Teal) are
+free. Donations are optional and never unlock anything; if the author has
+configured a donation link, a single small "Support the project" button appears
+in About, and it is hidden when no link is configured. There are no popups,
+reminders or locked features.
+
+The Supporters section in About reads a UTF-8 file called SUPPORTERS.txt that
+is bundled at build time, works offline, and is hidden when it is empty. Names
+appear only with the person's explicit consent, may be pseudonyms, are shown as
+plain text with no links or markup, and are removed on request in the next
+release.
+
+-------------------------------------------------------------------------------
+9. YOUR GPL RIGHTS
+-------------------------------------------------------------------------------
+Sorta is free software: you can redistribute it and/or modify it under the
+terms of the GNU General Public License as published by the Free Software
+Foundation, either version 3 of the License, or (at your option) any later
+version. The full, unmodified license text is in LICENSE.txt and ships next to
+this file.
+
+This notice is a safety notice and consent for file operations. It does not
+add restrictions to, or take away, any rights granted by the GPL, and nothing
+in it restricts your rights to use, study, share and improve Sorta under the
+GPL. If anything here conflicts with the GPL, the GPL governs the software.
+Every binary release has matching source code available from the official
+repository at https://github.com/h4mzaaa/sorta.
+
+-------------------------------------------------------------------------------
+10. ACCEPTING THESE TERMS
+-------------------------------------------------------------------------------
+On first run, Sorta shows these terms and asks you to tick the unticked box
+"I agree to the Terms and Privacy notice" before you can continue. If you do
+not agree, choose Exit and Sorta will not organize any files. When you accept,
+Sorta stores the accepted terms version (2.0) and the date of acceptance in
+its local settings. When the terms change, Sorta asks you to accept the new
+version before it will organize files again.
+
+-------------------------------------------------------------------------------
+11. CONTACT
+-------------------------------------------------------------------------------
+Questions, problems or takedown requests: https://github.com/h4mzaaa/sorta
+
+Thank you for using Sorta. We hope it saves you time.

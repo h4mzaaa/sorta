@@ -1,0 +1,9 @@
+# Sorta Supporters
+#
+# One name per line, in plain UTF-8 text. Pseudonyms are welcome.
+# Names are added only with the person's explicit consent and are removed on
+# request in the next release.
+#
+# Blank lines and lines starting with "#" are ignored. Markup, links,
+# control characters and entries longer than 48 characters are not shown.
+# When this file contains no names, the Supporters section is hidden in About.

@@ -1,0 +1,61 @@
+# cargo-deny configuration for Sorta (GPL-3.0-or-later).
+#
+# Run from the repository root:
+#   cargo deny check
+#
+# The allow list below is the exact set of licenses found in the locked
+# dependency graph (Cargo.lock, x86_64-pc-windows-msvc). Every one of them is
+# compatible with GPL-3.0-or-later. Keep this list, the `accepted` list in
+# about.toml and the index of THIRD_PARTY_NOTICES.txt in sync;
+# tests/batch6_docs.rs checks that.
+
+[graph]
+targets = ["x86_64-pc-windows-msvc"]
+all-features = true
+
+[advisories]
+# Report every unmaintained or unsound advisory and refuse yanked crates.
+# There are no ignored advisories: fix or replace the dependency instead.
+unmaintained = "all"
+unsound = "all"
+yanked = "deny"
+ignore = []
+
+[bans]
+# Sorta is one binary; the Tauri / WebView2 dependency graph inevitably pulls
+# several versions of a few foundational crates (for example `windows-sys` and
+# `syn`). Duplicates are surfaced as warnings, never silently. Wildcard
+# version requirements are denied so every dependency stays pinned.
+multiple-versions = "warn"
+wildcards = "deny"
+deny = [
+    { crate = "openssl", use-instead = "rustls" },
+    "openssl-sys",
+    { crate = "native-tls", use-instead = "rustls" },
+]
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+
+[licenses]
+# Only licenses compatible with GPL-3.0-or-later are allowed. Anything else
+# (including a license cargo-deny cannot identify with high confidence) fails.
+confidence-threshold = 0.93
+allow = [
+    "0BSD",
+    "Apache-2.0",
+    "Apache-2.0 WITH LLVM-exception",
+    "BSD-3-Clause",
+    "BSL-1.0",
+    "CC0-1.0",
+    "CDLA-Permissive-2.0",
+    "GPL-3.0-or-later",
+    "ISC",
+    "MIT",
+    "MIT-0",
+    "MPL-2.0",
+    "Unicode-3.0",
+    "Unlicense",
+    "Zlib",
+]

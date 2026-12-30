@@ -1,0 +1,79 @@
+[package]
+name = "sorta"
+version = "1.0.0"
+edition = "2021"
+description = "Sorta - a lightweight, reliable Windows folder auto-organizer"
+authors = ["h4mza"]
+license = "GPL-3.0-or-later"
+repository = "https://github.com/h4mzaaa/sorta"
+build = "build.rs"
+
+[dependencies]
+# --- UI process only (`sorta.exe --ui`): Tauri 2 + WebView2 ---
+# The agent process never creates a WebView or a GPU context. The UI is the
+# approved plain HTML/CSS/JS mockup in `ui/` (no framework, no CDN, strict CSP,
+# minimal capabilities) and reaches the agent only through the local named pipe.
+# Same feature set as Tauri's default on Windows, minus the Linux-only x11/dbus.
+# `custom-protocol` is the production/prod mode flag: the `ui/` files are always
+# embedded in the executable (there is no dev server and no Node build step).
+tauri = { version = "2.13.1", default-features = false, features = ["wry", "compression", "common-controls-v6", "dynamic-acl", "custom-protocol"] }
+
+# --- File watching: ReadDirectoryChangesW + 400ms debounce (agent) ---
+notify = "9"
+notify-debouncer-mini = "0.8"
+
+# --- System tray, native dialogs, shell actions (agent) ---
+tray-icon = "0.29"
+muda = "0.22"
+rfd = "0.18"
+
+# --- Safe deletion (Recycle Bin) & shell opening ---
+trash = "5"
+open = "5"
+
+# --- Startup registration & opt-in update checks ---
+auto-launch = "0.6"
+ureq = "3"
+
+# --- Fast hashing, persistence, deterministic paths ---
+blake3 = "1"
+serde = { version = "1", features = ["derive"] }
+toml = "1"
+serde_json = "1"
+dunce = "1"
+widestring = "1.2.1"
+
+# --- Local profile picture: validate + resize in the agent, base64 over IPC ---
+image = { version = "0.25.10", default-features = false, features = ["png", "jpeg"] }
+base64 = "0.21.7"
+
+# --- Channels, IPC (named pipe + named mutex), Windows toasts ---
+crossbeam-channel = "0.5"
+interprocess = "2.4"
+notify-rust = "4.19"
+
+# --- Win32 calls kept to a minimum (file attributes, volume serial, no-replace rename,
+#     read-only Recycle Bin capability probe: drive/volume info + registry reads,
+#     current-user SID for reading the Recycle Bin's current usage, single-instance
+#     mutex/event names, session id for the local pipe name, the tray message loop, and
+#     PeekNamedPipe to tell "no data yet" from EOF on a nonblocking pipe) ---
+windows-sys = { version = "0.61.2", features = ["Win32_Foundation", "Win32_Security", "Win32_Storage_FileSystem", "Win32_System_Pipes", "Win32_System_Registry", "Win32_System_RemoteDesktop", "Win32_System_Threading", "Win32_UI_WindowsAndMessaging"] }
+
+[dev-dependencies]
+# Test-only: `DeviceIoControl` marks the throwaway oversized probe file in
+# `tests/recycle_real.rs` as sparse so it takes no disk space.
+windows-sys = { version = "0.61.2", features = ["Win32_System_IO"] }
+
+[build-dependencies]
+# Tauri's build helper (config + codegen wiring arrives with `src/ui/` in Batch 5).
+tauri-build = { version = "2.8.1", default-features = false, features = ["config-json"] }
+
+[target.'cfg(windows)'.build-dependencies]
+winresource = "0.1"
+
+[profile.release]
+opt-level = "s"
+lto = "thin"
+codegen-units = 1
+strip = true
+panic = "abort"
